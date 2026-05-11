@@ -1,0 +1,270 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{xcolor}
+
+\geometry{margin=2.3cm}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\newcommand{\imageorplaceholder}[2]{%
+    \IfFileExists{#1}{%
+        \includegraphics[width=#2\linewidth]{#1}%
+    }{%
+        \fbox{\parbox{0.88\linewidth}{Image non generee : \texttt{\detokenize{#1}}}}%
+    }%
+}
+
+\title{\textbf{Projet mTSP}\\Resolution exacte et metaheuristique avec visualisations comparatives}
+\author{Projet algorithmique}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Le probleme traite est le \textbf{Multiple Traveling Salesman Problem} (mTSP). Un depot unique, la FST, doit servir de point de depart et de retour. Plusieurs etudiants doivent visiter un ensemble de hackathons, avec les contraintes suivantes :
+
+\begin{itemize}
+    \item chaque hackathon est visite exactement une fois ;
+    \item chaque etudiant commence et termine sa tournee a la FST ;
+    \item chaque etudiant visite au minimum 1 hackathon et au maximum 3 hackathons ;
+    \item l'objectif est de minimiser la distance totale parcourue.
+\end{itemize}
+
+Le projet compare deux familles d'approches : les methodes exactes, qui cherchent a prouver l'optimalite, et les metaheuristiques, qui cherchent rapidement de tres bonnes solutions.
+
+\section{Donnees du probleme}
+
+Les noeuds sont composes du depot et de huit hackathons. La matrice $c_{ij}$ donne la distance entre deux noeuds $i$ et $j$. Le nombre d'etudiants est note $m$. L'ensemble des noeuds est $V$ et l'ensemble des hackathons, sans le depot, est $N$.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cl}
+\toprule
+Indice & Lieu \\
+\midrule
+0 & FST, depot \\
+1 & INSAT \\
+2 & FSB Bizerte \\
+3 & ISSATSO \\
+4 & Sfax \\
+5 & ISET Gafsa \\
+6 & Jendouba \\
+7 & ISET Nabeul \\
+8 & Faculte des Sciences de Gabes \\
+\bottomrule
+\end{tabular}
+\caption{Noeuds utilises dans l'instance mTSP.}
+\end{table}
+
+\section{Formulation PLNE}
+
+La formulation PLNE utilise les variables suivantes :
+
+\begin{itemize}
+    \item $x_{ijk}=1$ si l'etudiant $k$ emprunte l'arc $i \rightarrow j$ ;
+    \item $y_{jk}=1$ si le hackathon $j$ est affecte a l'etudiant $k$ ;
+    \item $u_{ik}$ est une variable d'ordre utilisee par les contraintes MTZ.
+\end{itemize}
+
+La fonction objectif est :
+
+\[
+\min \sum_{k=1}^{m}\sum_{i\in V}\sum_{\substack{j\in V\\j\neq i}} c_{ij}x_{ijk}
+\]
+
+Les principales contraintes assurent l'affectation unique, la conservation de flux, le depart et retour au depot, l'equilibrage des tournees et l'elimination des sous-tournees :
+
+\[
+\sum_{k=1}^{m} y_{jk}=1 \quad \forall j\in N
+\]
+
+\[
+\sum_{i\in V, i\neq j}x_{ijk}=y_{jk}, \quad
+\sum_{i\in V, i\neq j}x_{jik}=y_{jk}
+\quad \forall j\in N, \forall k
+\]
+
+\[
+1 \leq \sum_{j\in N} y_{jk} \leq 3 \quad \forall k
+\]
+
+\[
+u_{ik}-u_{jk}+|N|x_{ijk}\leq |N|-1
+\quad \forall i,j\in N, i\neq j, \forall k
+\]
+
+\section{Methodes exactes}
+
+\subsection{PLNE}
+
+Le fichier \texttt{exact\_methode/PLNE.py} construit le modele mathematique et le resout avec CBC. Il produit le cout optimal, les arcs selectionnes, les tournees, le graphe de solution, l'evolution du solveur et un arbre explicatif des contraintes.
+
+\subsection{Programmation dynamique}
+
+Le fichier \texttt{exact\_methode/prog\_dynamic.py} calcule d'abord la meilleure tournee possible pour chaque sous-ensemble faisable de hackathons. Ensuite, il utilise un etat $DP(k,S)$ qui represente le meilleur cout apres $k$ etudiants, avec l'ensemble $S$ deja affecte.
+
+\subsection{Branch and Bound}
+
+Le fichier \texttt{exact\_methode/B\&B.py} resout des relaxations lineaires du PLNE. Chaque noeud de l'arbre correspond a un sous-probleme. Les noeuds sont coupes s'ils sont infaisables ou si leur borne ne peut plus battre la meilleure solution connue.
+
+\section{Metaheuristiques}
+
+\subsection{Algorithme genetique}
+
+La solution est codee par une permutation des hackathons et une liste de tailles de tournees. La population evolue par selection, croisement, mutation et elitisme. Une amelioration locale de type 2-opt est appliquee a la fin.
+
+\subsection{Recuit simule}
+
+Le recuit simule part d'une solution faisable et accepte parfois des mouvements degradants selon une probabilite controlee par la temperature. La temperature diminue progressivement afin de passer de l'exploration a l'exploitation.
+
+\subsection{Recherche tabou}
+
+La recherche tabou explore un voisinage de solutions et memorise les mouvements recents pour eviter de revenir trop vite sur les memes configurations. Une regle d'aspiration autorise un mouvement tabou s'il ameliore le meilleur cout global.
+
+\section{Complexite}
+
+\begin{longtable}{p{0.2\linewidth}p{0.36\linewidth}p{0.34\linewidth}}
+\toprule
+Methode & Idee de complexite & Commentaire \\
+\midrule
+PLNE & Nombre de variables $x$ de l'ordre de $O(m|V|^2)$ et contraintes MTZ de l'ordre de $O(m|N|^2)$ & Optimal, mais la resolution est NP-difficile. \\
+DP & Etats bases sur les sous-ensembles de hackathons et transitions par groupes faisables & Tres clair pour comprendre la decomposition, efficace ici car les groupes sont limites a 3. \\
+B\&B & Nombre de noeuds potentiellement exponentiel & Prouve l'optimalite si l'arbre est explore completement. \\
+GA & $O(G \times P \times cout\_fitness)$ & Rapide et robuste, depend des parametres et de la graine aleatoire. \\
+SA & $O(I \times cout\_voisin)$ & Simple, bon compromis exploration/exploitation. \\
+Tabou & $O(I \times taille\_voisinage \times cout\_fitness)$ & Exploitation forte grace a la memoire courte. \\
+\bottomrule
+\end{longtable}
+
+\section{Scripts ajoutes pour tester}
+
+Le projet peut maintenant etre teste depuis le point d'entree :
+
+\begin{verbatim}
+python3 main.py compare --students 3
+python3 main.py exact --students 3
+python3 main.py meta --students 3
+python3 main.py trees
+\end{verbatim}
+
+Deux comparateurs ont ete ajoutes :
+
+\begin{itemize}
+    \item \texttt{exact\_methode/comparer\_exactes.py} compare PLNE, DP et Branch and Bound ;
+    \item \texttt{metaheuristics/comparer\_metaheuristiques.py} compare GA, SA et Tabou.
+\end{itemize}
+
+Les arbres d'etapes pedagogiques sont generes par :
+
+\begin{itemize}
+    \item \texttt{exact\_methode/arbres\_etapes\_exactes.py} ;
+    \item \texttt{metaheuristics/arbres\_etapes\_metaheuristiques.py}.
+\end{itemize}
+
+\section{Visualisations comparatives}
+
+\subsection{Methodes exactes}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/comparaisons/exactes/exactes_dashboard.png}{0.95}
+\caption{Dashboard comparatif des methodes exactes : cout, temps et performance.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/comparaisons/exactes/exactes_performance.png}{0.82}
+\caption{Lecture temps versus cout pour les methodes exactes.}
+\end{figure}
+
+\subsection{Metaheuristiques}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/comparaisons/metaheuristiques/metaheuristiques_dashboard.png}{0.95}
+\caption{Dashboard comparatif des metaheuristiques : cout, temps, convergence et tableau resume.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/comparaisons/metaheuristiques/metaheuristiques_convergence.png}{0.82}
+\caption{Courbes de convergence comparees des metaheuristiques.}
+\end{figure}
+
+\section{Arbres d'etapes}
+
+Les arbres d'etapes sont concus pour qu'une personne qui decouvre le probleme comprenne le raisonnement sans lire tout le code.
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/arbres_etapes/PLNE_arbre_etapes.png}{0.95}
+\caption{Etapes de resolution par PLNE.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/arbres_etapes/DP_arbre_etapes.png}{0.95}
+\caption{Etapes de resolution par programmation dynamique.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/arbres_etapes/BB_arbre_etapes.png}{0.95}
+\caption{Etapes de resolution par Branch and Bound.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/arbres_etapes/GA_arbre_etapes.png}{0.95}
+\caption{Etapes de resolution par algorithme genetique.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/arbres_etapes/SA_arbre_etapes.png}{0.95}
+\caption{Etapes de resolution par recuit simule.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\imageorplaceholder{results/arbres_etapes/Tabou_arbre_etapes.png}{0.95}
+\caption{Etapes de resolution par recherche tabou.}
+\end{figure}
+
+\section{Analyse des resultats}
+
+Les methodes exactes doivent donner le meme cout optimal lorsque l'instance est resolue completement. Les differences principales concernent le temps, la memoire et la lisibilite du processus. La programmation dynamique est tres pedagogique sur cette instance, car elle montre clairement comment les sous-ensembles sont assembles.
+
+Les metaheuristiques ne prouvent pas toujours l'optimalite, mais elles fournissent rapidement de bonnes solutions. Le dashboard permet de voir :
+
+\begin{itemize}
+    \item la distance totale obtenue ;
+    \item le temps d'execution ;
+    \item l'ecart par rapport a la meilleure reference exacte disponible ;
+    \item la trajectoire de convergence.
+\end{itemize}
+
+\section{Conclusion}
+
+Le projet fournit maintenant une chaine complete : resolution, sauvegarde des resultats, comparaison, images claires, arbres d'etapes et rapport. Les visualisations permettent de comprendre le mTSP par observation : les graphes montrent les tournees, les courbes montrent l'amelioration, les dashboards comparent les performances, et les arbres expliquent le raisonnement de chaque algorithme.
+
+\end{document}

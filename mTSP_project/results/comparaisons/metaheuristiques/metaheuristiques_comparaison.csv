@@ -1,0 +1,4 @@
+methode,statut,cout,temps_secondes,gap_vs_meilleur_meta_pourcent,gap_vs_exact_pourcent,iterations,couts_tournees,fichier_resultat,fichier_solution,erreur
+Algorithme genetique,OK,1344,0.6045,0,0,351,442 / 788 / 114,/home/yazid/Desktop/mTSP/mTSP_project/results/GA/GA_result.txt,/home/yazid/Desktop/mTSP/mTSP_project/results/GA/GA_solution.png,
+Recuit simule,OK,1344,0.4498,0,0,66150,114 / 788 / 442,/home/yazid/Desktop/mTSP/mTSP_project/results/SA/SA_result.txt,/home/yazid/Desktop/mTSP/mTSP_project/results/SA/SA_solution.png,
+Recherche tabou,OK,1344,0.5502,0,0,901,788 / 442 / 114,/home/yazid/Desktop/mTSP/mTSP_project/results/Tabou/Tabou_result.txt,/home/yazid/Desktop/mTSP/mTSP_project/results/Tabou/Tabou_solution.png,

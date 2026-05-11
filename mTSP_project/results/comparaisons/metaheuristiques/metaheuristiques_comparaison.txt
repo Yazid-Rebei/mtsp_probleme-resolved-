@@ -1,0 +1,29 @@
+=========================================================
+COMPARAISON DES METAHEURISTIQUES - mTSP
+=========================================================
+Nombre d'etudiants : 3
+Meilleur cout metaheuristique : 1344
+Reference exacte disponible   : 1344
+
+METHODES
+---------------------------------------------------------
+Algorithme genetique     | statut=OK     | cout=    1344 | temps=0.605s | iter=351 | gap exact=0%
+  Couts par tournee : 442 / 788 / 114
+Recuit simule            | statut=OK     | cout=    1344 | temps=0.450s | iter=66150 | gap exact=0%
+  Couts par tournee : 114 / 788 / 442
+Recherche tabou          | statut=OK     | cout=    1344 | temps=0.550s | iter=901 | gap exact=0%
+  Couts par tournee : 788 / 442 / 114
+
+IMAGES DE COMPARAISON
+---------------------------------------------------------
+Dashboard    : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/metaheuristiques/metaheuristiques_dashboard.png
+Couts        : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/metaheuristiques/metaheuristiques_couts.png
+Temps        : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/metaheuristiques/metaheuristiques_temps.png
+Convergence  : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/metaheuristiques/metaheuristiques_convergence.png
+Tableau      : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/metaheuristiques/metaheuristiques_tableau.png
+
+ARBRES D'ETAPES
+---------------------------------------------------------
+GA   : /home/yazid/Desktop/mTSP/mTSP_project/results/arbres_etapes/GA_arbre_etapes.png
+SA   : /home/yazid/Desktop/mTSP/mTSP_project/results/arbres_etapes/SA_arbre_etapes.png
+Tabou: /home/yazid/Desktop/mTSP/mTSP_project/results/arbres_etapes/Tabou_arbre_etapes.png

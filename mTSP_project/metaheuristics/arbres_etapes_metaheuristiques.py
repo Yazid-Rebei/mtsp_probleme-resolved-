@@ -143,9 +143,9 @@ def draw_step_tree(key, definition, output_file):
     main_color = definition["color"]
     count = len(steps)
     width = max(18, count * 2.75)
-    fig, ax = plt.subplots(figsize=(width, 8))
+    fig, ax = plt.subplots(figsize=(width, 5.1))
     ax.set_xlim(-0.7, count - 0.3)
-    ax.set_ylim(-0.65, 1.15)
+    ax.set_ylim(-0.35, 0.72)
     ax.axis("off")
 
     for index, (step_title, detail) in enumerate(steps):
@@ -158,7 +158,7 @@ def draw_step_tree(key, definition, output_file):
             label,
             ha="center",
             va="center",
-            fontsize=8.5,
+            fontsize=9.2,
             fontweight="bold",
             bbox={
                 "boxstyle": "round,pad=0.52,rounding_size=0.14",
@@ -184,7 +184,7 @@ def draw_step_tree(key, definition, output_file):
 
     ax.text(
         -0.55,
-        -0.38,
+        -0.22,
         "Lecture : suivre les fleches de gauche a droite pour voir comment la recherche approche une bonne solution.",
         ha="left",
         va="center",
@@ -195,7 +195,7 @@ def draw_step_tree(key, definition, output_file):
         f"{definition['title']}\n{definition['subtitle']}",
         fontsize=15,
         fontweight="bold",
-        pad=18,
+        pad=8,
     )
     fig.tight_layout()
     fig.savefig(output_file, dpi=220, bbox_inches="tight", pad_inches=0.25)

@@ -79,6 +79,16 @@ def read_text_if_exists(path):
     return path.read_text(encoding="utf-8", errors="ignore")
 
 
+def count_routes_in_result(text):
+    if "TOURNEES TROUVEES" in text:
+        route_section = text.split("TOURNEES TROUVEES", 1)[1]
+        if "FICHIERS GENERES" in route_section:
+            route_section = route_section.split("FICHIERS GENERES", 1)[0]
+    else:
+        route_section = text
+    return len(re.findall(r"^Etudiant\s+\d+\s*:", route_section, flags=re.MULTILINE))
+
+
 def parse_result_text(text, algorithm):
     cost = parse_float(
         text,
@@ -88,7 +98,7 @@ def parse_result_text(text, algorithm):
             r"Cout\s+total\s+optimal\s*=\s*([-+]?\d+(?:\.\d+)?)",
         ],
     )
-    routes = len(re.findall(r"^Etudiant\s+\d+\s*:", text, flags=re.MULTILINE))
+    routes = count_routes_in_result(text)
     metric_label = "Indicateur"
     metric_value = None
 

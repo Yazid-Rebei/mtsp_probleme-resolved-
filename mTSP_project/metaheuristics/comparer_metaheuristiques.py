@@ -277,17 +277,25 @@ def draw_time_chart(rows, output_file):
     plt.close(fig)
 
 
+def normalized_progress(row):
+    count = len(row["history"])
+    if count <= 1:
+        return [0.0] * count
+    return [100.0 * index / (count - 1) for index in range(count)]
+
+
 def draw_convergence_overlay(rows, output_file):
     fig, ax = plt.subplots(figsize=(12, 6))
     colors = {"GA": "#2563eb", "SA": "#dc2626", "Tabou": "#7c3aed"}
     for row in rows:
-        x_values = [item[row["history_x"]] for item in row["history"]]
+        x_values = normalized_progress(row)
         y_values = [item[row["history_best"]] for item in row["history"]]
         x_values, y_values = sample_series(x_values, y_values)
         ax.plot(x_values, y_values, linewidth=2.3, label=row["key"], color=colors.get(row["key"], "#0891b2"))
     ax.set_title("Convergence comparee des metaheuristiques", fontweight="bold")
-    ax.set_xlabel("Generation / iteration")
+    ax.set_xlabel("Progression de la recherche (%)")
     ax.set_ylabel("Meilleur cout")
+    ax.set_xlim(0, 100)
     ax.grid(True, alpha=0.25)
     ax.legend()
     fig.tight_layout()
@@ -349,13 +357,14 @@ def draw_dashboard(rows, output_file):
 
     colors = {"GA": "#2563eb", "SA": "#dc2626", "Tabou": "#7c3aed"}
     for row in rows:
-        x_values = [item[row["history_x"]] for item in row["history"]]
+        x_values = normalized_progress(row)
         y_values = [item[row["history_best"]] for item in row["history"]]
         x_values, y_values = sample_series(x_values, y_values)
         axes[1, 0].plot(x_values, y_values, label=row["key"], linewidth=2.2, color=colors.get(row["key"], "#0891b2"))
     axes[1, 0].set_title("Convergence", fontweight="bold")
-    axes[1, 0].set_xlabel("Generation / iteration")
+    axes[1, 0].set_xlabel("Progression (%)")
     axes[1, 0].set_ylabel("Meilleur cout")
+    axes[1, 0].set_xlim(0, 100)
     axes[1, 0].grid(True, alpha=0.25)
     axes[1, 0].legend()
 

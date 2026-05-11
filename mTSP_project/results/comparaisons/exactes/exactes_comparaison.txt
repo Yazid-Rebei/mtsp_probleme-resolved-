@@ -1,0 +1,25 @@
+=========================================================
+COMPARAISON DES METHODES EXACTES - mTSP
+=========================================================
+Nombre d'etudiants : 3
+Meilleur cout observe : 1344
+
+METHODES
+---------------------------------------------------------
+PLNE                         | statut=OK     | cout=    1344 | temps=3.208s | gap=0% | Noeuds CBC=110
+Programmation dynamique      | statut=OK     | cout=    1344 | temps=1.562s | gap=0% | Etapes DP=1849
+Branch and Bound             | statut=OK     | cout=    1344 | temps=4.088s | gap=0% | Noeuds B&B=45
+
+IMAGES DE COMPARAISON
+---------------------------------------------------------
+Dashboard       : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/exactes/exactes_dashboard.png
+Couts           : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/exactes/exactes_couts.png
+Temps           : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/exactes/exactes_temps.png
+Performance     : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/exactes/exactes_performance.png
+Tableau         : /home/yazid/Desktop/mTSP/mTSP_project/results/comparaisons/exactes/exactes_tableau.png
+
+ARBRES D'ETAPES
+---------------------------------------------------------
+PLNE : /home/yazid/Desktop/mTSP/mTSP_project/results/arbres_etapes/PLNE_arbre_etapes.png
+DP   : /home/yazid/Desktop/mTSP/mTSP_project/results/arbres_etapes/DP_arbre_etapes.png
+BB   : /home/yazid/Desktop/mTSP/mTSP_project/results/arbres_etapes/BB_arbre_etapes.png

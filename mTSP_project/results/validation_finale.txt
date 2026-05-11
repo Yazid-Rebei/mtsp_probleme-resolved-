@@ -1,0 +1,69 @@
+=========================================================
+VALIDATION FINALE DU PROJET mTSP
+=========================================================
+1. Presence des fichiers
+   OK  texte : results/PL/PLNE_result.txt
+   OK  texte : results/DP/DP_result.txt
+   OK  texte : results/BB/BB_result.txt
+   OK  texte : results/GA/GA_result.txt
+   OK  texte : results/SA/SA_result.txt
+   OK  texte : results/Tabou/Tabou_result.txt
+   OK  texte : results/comparaisons/exactes/exactes_comparaison.csv
+   OK  texte : results/comparaisons/metaheuristiques/metaheuristiques_comparaison.csv
+   OK  image : results/comparaisons/exactes/exactes_dashboard.png
+   OK  image : results/comparaisons/exactes/exactes_couts.png
+   OK  image : results/comparaisons/exactes/exactes_temps.png
+   OK  image : results/comparaisons/exactes/exactes_performance.png
+   OK  image : results/comparaisons/metaheuristiques/metaheuristiques_dashboard.png
+   OK  image : results/comparaisons/metaheuristiques/metaheuristiques_convergence.png
+   OK  image : results/comparaisons/metaheuristiques/metaheuristiques_couts.png
+   OK  image : results/comparaisons/metaheuristiques/metaheuristiques_temps.png
+   OK  image : results/PL/PLNE_solution.png
+   OK  image : results/DP/DP_solution.png
+   OK  image : results/BB/BB_solution.png
+   OK  image : results/GA/GA_solution.png
+   OK  image : results/SA/SA_solution.png
+   OK  image : results/Tabou/Tabou_solution.png
+   OK  image : results/arbres_etapes/PLNE_arbre_etapes.png
+   OK  image : results/arbres_etapes/DP_arbre_etapes.png
+   OK  image : results/arbres_etapes/BB_arbre_etapes.png
+   OK  image : results/arbres_etapes/GA_arbre_etapes.png
+   OK  image : results/arbres_etapes/SA_arbre_etapes.png
+   OK  image : results/arbres_etapes/Tabou_arbre_etapes.png
+
+2. Coherence numerique
+   OK  methodes exactes coherentes : cout = 1344
+   OK  metaheuristiques alignees avec la reference exacte : cout = 1344
+   OK  nombre de tournees coherent dans les exactes : 3
+
+3. Controle technique des images
+   OK  results/comparaisons/exactes/exactes_dashboard.png : 3520x2420
+   OK  results/comparaisons/exactes/exactes_couts.png : 2200x1320
+   OK  results/comparaisons/exactes/exactes_temps.png : 2200x1320
+   OK  results/comparaisons/exactes/exactes_performance.png : 2200x1320
+   OK  results/comparaisons/metaheuristiques/metaheuristiques_dashboard.png : 3520x2420
+   OK  results/comparaisons/metaheuristiques/metaheuristiques_convergence.png : 2640x1320
+   OK  results/comparaisons/metaheuristiques/metaheuristiques_couts.png : 2200x1320
+   OK  results/comparaisons/metaheuristiques/metaheuristiques_temps.png : 2200x1320
+   OK  results/PL/PLNE_solution.png : 4000x2600
+   OK  results/DP/DP_solution.png : 4400x2860
+   OK  results/BB/BB_solution.png : 4400x2860
+   OK  results/GA/GA_solution.png : 4400x2860
+   OK  results/SA/SA_solution.png : 4400x2860
+   OK  results/Tabou/Tabou_solution.png : 4400x2860
+   OK  results/arbres_etapes/PLNE_arbre_etapes.png : 4884x1166
+   OK  results/arbres_etapes/DP_arbre_etapes.png : 4884x1166
+   OK  results/arbres_etapes/BB_arbre_etapes.png : 4884x1166
+   OK  results/arbres_etapes/GA_arbre_etapes.png : 4884x1166
+   OK  results/arbres_etapes/SA_arbre_etapes.png : 4884x1166
+   OK  results/arbres_etapes/Tabou_arbre_etapes.png : 4884x1166
+
+4. Notes de lecture des graphes
+   OK  Les dashboards comparent le cout, le temps et la convergence.
+   OK  La convergence metaheuristique est normalisee en pourcentage pour comparer GA, SA et Tabou.
+   OK  Les arbres d'etapes expliquent le raisonnement sans lire le code.
+   OK  Les graphes solution affichent une couleur par etudiant et les distances sur les arcs.
+
+5. Verdict
+   STATUT : VALIDE
+   Aucun probleme bloquant detecte.
