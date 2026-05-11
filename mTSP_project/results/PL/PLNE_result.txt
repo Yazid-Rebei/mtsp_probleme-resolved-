@@ -1,0 +1,46 @@
+=========================================================
+RESULTAT PLNE - mTSP
+=========================================================
+Nombre d'etudiants : 3
+Equilibrage        : 1 a 3 hackathons par etudiant
+Statut             : Optimal
+Cout total optimal : 1344.0
+
+=========================================================
+ARCS SELECTIONNES
+=========================================================
+Etudiant 1 : FST -> ISET Gafsa   (cout = 295)
+Etudiant 1 : Sfax -> FST   (cout = 239)
+Etudiant 1 : ISET Gafsa -> Faculté des Sciences de Gabès   (cout = 137)
+Etudiant 1 : Faculté des Sciences de Gabès -> Sfax   (cout = 117)
+Etudiant 2 : FST -> ISET Nabeul   (cout = 65)
+Etudiant 2 : ISSATSO -> Jendouba   (cout = 182)
+Etudiant 2 : Jendouba -> FST   (cout = 127)
+Etudiant 2 : ISET Nabeul -> ISSATSO   (cout = 68)
+Etudiant 3 : FST -> INSAT   (cout = 4)
+Etudiant 3 : INSAT -> FSB Bizerte   (cout = 56)
+Etudiant 3 : FSB Bizerte -> FST   (cout = 54)
+
+=========================================================
+TOURNEES TROUVEES
+=========================================================
+Etudiant 1 : FST -> ISET Gafsa -> Faculté des Sciences de Gabès -> Sfax -> FST
+Hackathons    : 3
+Cout          : 788
+
+Etudiant 2 : FST -> ISET Nabeul -> ISSATSO -> Jendouba -> FST
+Hackathons    : 3
+Cout          : 442
+
+Etudiant 3 : FST -> INSAT -> FSB Bizerte -> FST
+Hackathons    : 2
+Cout          : 114
+
+=========================================================
+FICHIERS GENERES
+=========================================================
+Log solveur       : /home/yazid/Desktop/mTSP/mTSP_project/results/PL/PLNE_solver.log
+Graphe solution   : /home/yazid/Desktop/mTSP/mTSP_project/results/PL/PLNE_solution.png
+Arbre des tournees: /home/yazid/Desktop/mTSP/mTSP_project/results/PL/PLNE_arbre_tournees.png
+Arbre du calcul   : /home/yazid/Desktop/mTSP/mTSP_project/results/PL/PLNE_arbre_calcul.png
+Evolution solveur : /home/yazid/Desktop/mTSP/mTSP_project/results/PL/PLNE_evolution.png

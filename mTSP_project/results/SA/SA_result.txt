@@ -1,0 +1,33 @@
+=========================================================
+RESULTAT METAHEURISTIQUE - RECUIT SIMULE
+=========================================================
+Nombre d'etudiants : 3
+Equilibrage        : 1 a 3 hackathons par etudiant
+Temperature initiale : 650.0
+Temperature finale   : 0.05
+Alpha                : 0.995
+Iterations           : 66150
+Seed                 : 123
+Meilleur cout        : 1344
+
+=========================================================
+TOURNEES TROUVEES
+=========================================================
+Etudiant 1 : FST -> INSAT -> FSB Bizerte -> FST
+Hackathons  : 2
+Cout        : 114
+
+Etudiant 2 : FST -> ISET Gafsa -> Faculte des Sciences de Gabes -> Sfax -> FST
+Hackathons  : 3
+Cout        : 788
+
+Etudiant 3 : FST -> ISET Nabeul -> ISSATSO -> Jendouba -> FST
+Hackathons  : 3
+Cout        : 442
+
+=========================================================
+FICHIERS GENERES
+=========================================================
+Graphe solution : /home/yazid/Desktop/mTSP/mTSP_project/results/SA/SA_solution.png
+Convergence     : /home/yazid/Desktop/mTSP/mTSP_project/results/SA/SA_convergence.png
+Evolution SA    : /home/yazid/Desktop/mTSP/mTSP_project/results/SA/SA_evolution.png

@@ -1,0 +1,32 @@
+=========================================================
+RESULTAT METAHEURISTIQUE - RECHERCHE TABOU
+=========================================================
+Nombre d'etudiants : 3
+Equilibrage        : 1 a 3 hackathons par etudiant
+Iterations         : 900
+Taille voisinage   : 90
+Tenure tabou       : 35
+Seed               : 321
+Meilleur cout      : 1344
+
+=========================================================
+TOURNEES TROUVEES
+=========================================================
+Etudiant 1 : FST -> ISET Gafsa -> Faculte des Sciences de Gabes -> Sfax -> FST
+Hackathons  : 3
+Cout        : 788
+
+Etudiant 2 : FST -> Jendouba -> ISSATSO -> ISET Nabeul -> FST
+Hackathons  : 3
+Cout        : 442
+
+Etudiant 3 : FST -> FSB Bizerte -> INSAT -> FST
+Hackathons  : 2
+Cout        : 114
+
+=========================================================
+FICHIERS GENERES
+=========================================================
+Graphe solution : /home/yazid/Desktop/mTSP/mTSP_project/results/Tabou/Tabou_solution.png
+Convergence     : /home/yazid/Desktop/mTSP/mTSP_project/results/Tabou/Tabou_convergence.png
+Evolution tabou : /home/yazid/Desktop/mTSP/mTSP_project/results/Tabou/Tabou_evolution.png

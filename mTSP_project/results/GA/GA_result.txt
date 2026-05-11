@@ -1,0 +1,45 @@
+=========================================================
+RESULTAT METAHEURISTIQUE - ALGORITHME GENETIQUE
+=========================================================
+Nombre d'etudiants : 3
+Equilibrage        : 1 a 3 hackathons par etudiant
+Taille population  : 120
+Generations        : 350
+Taux crossover     : 0.9
+Taux mutation      : 0.28
+Seed               : 42
+Meilleur cout      : 1344
+
+=========================================================
+TOURNEES TROUVEES
+=========================================================
+Etudiant 1 : FST -> Jendouba -> ISSATSO -> ISET Nabeul -> FST
+Hackathons  : 3
+Cout        : 442
+
+Etudiant 2 : FST -> Sfax -> Faculte des Sciences de Gabes -> ISET Gafsa -> FST
+Hackathons  : 3
+Cout        : 788
+
+Etudiant 3 : FST -> INSAT -> FSB Bizerte -> FST
+Hackathons  : 2
+Cout        : 114
+
+=========================================================
+EVOLUTION
+=========================================================
+Generation   0 | meilleur global = 1448 | meilleur generation = 1448 | moyenne = 1926.42
+Generation  50 | meilleur global = 1344 | meilleur generation = 1344 | moyenne = 1589.74
+Generation 100 | meilleur global = 1344 | meilleur generation = 1344 | moyenne = 1587.67
+Generation 150 | meilleur global = 1344 | meilleur generation = 1344 | moyenne = 1544.29
+Generation 200 | meilleur global = 1344 | meilleur generation = 1344 | moyenne = 1573.45
+Generation 250 | meilleur global = 1344 | meilleur generation = 1344 | moyenne = 1594.20
+Generation 300 | meilleur global = 1344 | meilleur generation = 1344 | moyenne = 1611.62
+Generation 350 | meilleur global = 1344 | meilleur generation = 1344 | moyenne = 1592.60
+
+=========================================================
+FICHIERS GENERES
+=========================================================
+Graphe solution : /home/yazid/Desktop/mTSP/mTSP_project/results/GA/GA_solution.png
+Convergence     : /home/yazid/Desktop/mTSP/mTSP_project/results/GA/GA_convergence.png
+Evolution GA    : /home/yazid/Desktop/mTSP/mTSP_project/results/GA/GA_evolution.png
